@@ -1,0 +1,47 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          data full;
+5          	infile datalines dlm='|' dsd truncover;
+6          	input PassengerId Survived Pclass Name :$60. Sex :$6. Age SibSp Parch Fare Cabin :$8. Embarked :$1.;
+7          datalines;
+38         ;
+39         run;
+
+NOTE: The data set WORK.FULL has 30 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+40
+41         %macro columnwiseMissing(df=);
+42         title 'Column Wise Missing Report';
+43         	proc format;
+44          		value $missfmt ' '='Missing' other='Not Missing';
+45          		value  missfmt  . ='Missing' other='Not Missing';
+46         	run;
+47
+48         	proc freq data=&df;
+49         		format _CHAR_ $missfmt.; /* apply format for the duration of this PROC */
+50         		tables _CHAR_ / missing missprint nocum nopercent;
+51         		format _NUMERIC_ missfmt.;
+52         		tables _NUMERIC_ / missing missprint nocum nopercent;
+53         	run;
+54         %mend;
+55
+56         %columnwiseMissing(df = full);
+NOTE: Format $MISSFMT has been output.
+NOTE: Format MISSFMT has been output.
+NOTE: PROCEDURE FORMAT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: There were 30 observations read from the data set WORK.FULL.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

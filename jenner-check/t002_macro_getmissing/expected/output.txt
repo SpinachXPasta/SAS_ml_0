@@ -1,0 +1,10 @@
+                                                Rows with missing values        08:53 Wednesday, December 30, 2026     1
+
+PassengerId    Pclass  Name                                                          Sex        SibSp     Parch
+    Fare  Embarked  numMissing
+---------------------------------------------------------------------------------------------------------------
+         16         2  Hewlett, Mrs. (Mary D Kingcome)                               female         0         0
+      16                     1
+
+         20         3  Masselmani, Mrs. Fatima                                       female         0         0
+       .  C                  1

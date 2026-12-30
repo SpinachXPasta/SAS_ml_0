@@ -1,0 +1,51 @@
+                                               Column Wise Missing Report       08:53 Wednesday, December 30, 2026     1
+
+                                                   The FREQ Procedure
+
+                                                Name           Frequency
+                                                ------------------------
+                                                Not Missing          30
+
+                                                Sex            Frequency
+                                                ------------------------
+                                                Not Missing          30
+
+                                                Cabin          Frequency
+                                                ------------------------
+                                                Missing              20
+                                                Not Missing          10
+
+                                                Embarked       Frequency
+                                                ------------------------
+                                                Missing               1
+                                                Not Missing          29
+
+                                                PassengerId    Frequency
+                                                ------------------------
+                                                Not Missing          30
+
+                                                Survived       Frequency
+                                                ------------------------
+                                                Not Missing          30
+
+                                                Pclass         Frequency
+                                                ------------------------
+                                                Not Missing          30
+
+                                                Age            Frequency
+                                                ------------------------
+                                                Missing               6
+                                                Not Missing          24
+
+                                                SibSp          Frequency
+                                                ------------------------
+                                                Not Missing          30
+
+                                                Parch          Frequency
+                                                ------------------------
+                                                Not Missing          30
+
+                                                Fare           Frequency
+                                                ------------------------
+                                                Missing               1
+                                                Not Missing          29
