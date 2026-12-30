@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_macro_getmissing",
+  "source_file": "tools.sas",
+  "source_blob_sha": "15d6a04c14744694a6f89cd215b33693c8a98e90",
+  "source_commit": "ee64245b925e5e686f1437db11f01927b4116a14",
+  "notes": "getMissing macro run on 30 mock passenger rows; data-file reads replaced by inline mock datalines, macro definition inlined from tools.sas"
+}

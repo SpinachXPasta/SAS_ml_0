@@ -1,0 +1,35 @@
+                                 Contingency Table of Male and Female and their Titles                                 1
+                                                                                08:53 Wednesday, December 30, 2026
+
+                                                   The FREQ Procedure
+
+                                               Table of Sex by Title_col
+
+                        Sex       Title_col
+
+                        Frequency|Dr.     |Master. |Miss.   |Mr.     |Mrs.    |Rev.    |  Total
+                        ---------+--------+--------+--------+--------+--------+--------+
+                        female   |      0 |      0 |      6 |      0 |      7 |      0 |     13
+                        ---------+--------+--------+--------+--------+--------+--------+
+                        male     |      1 |      2 |      0 |     13 |      0 |      1 |     17
+                        ---------+--------+--------+--------+--------+--------+--------+
+                        Total           1        2        6       13        7        1       30
+
+
+                       Contingency Table of Male and Female and their Titles - 2 after alteration                      2
+                                                                                08:53 Wednesday, December 30, 2026
+
+                                                   The FREQ Procedure
+
+                                               Table of Sex by Title_col
+
+                             Sex       Title_col
+
+                             Frequency|Master  |Miss    |Mr      |Mrs     |Rare    |  Total
+                             ---------+--------+--------+--------+--------+--------+
+                             female   |      0 |      6 |      0 |      7 |      0 |     13
+                             ---------+--------+--------+--------+--------+--------+
+                             male     |      2 |      0 |     13 |      0 |      2 |     17
+                             ---------+--------+--------+--------+--------+--------+
+                             Total           2        6       13        7        2       30
+

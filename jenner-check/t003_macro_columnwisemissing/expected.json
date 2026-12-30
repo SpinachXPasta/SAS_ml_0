@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-30T08:53:34.485628Z",
+  "_captured_run_id": "r_1ed4a56892c04ccd8c93a01e5bf72810",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: Option OBS changed to 100.",
+    "NOTE: The data set WORK.FULL has 30 observations and 11 variables.",
+    "NOTE: Format $MISSFMT has been output."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

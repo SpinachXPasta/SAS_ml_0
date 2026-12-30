@@ -1,0 +1,96 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          data full;
+5          	infile datalines dlm='|' dsd truncover;
+6          	input PassengerId Survived Pclass Name :$60. Sex :$6. Age SibSp Parch Fare Cabin :$8. Embarked :$1.;
+7          datalines;
+38         ;
+39         run;
+
+NOTE: The data set WORK.FULL has 30 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+40
+41         %macro Reg_searchReplace(df= , col=, newcol= , regex=);
+42         	data &df;*dfine dataset;
+43         		set &df;
+44         			&newcol = &col;*newcolumn which will contain the new variables;
+45         			array Chars[*] &newcol;
+46         			do i = 1 to dim(Chars); * traverse that column;
+47         				retain re;
+48         				re = prxparse(&regex);
+49         				Chars[i] =  prxchange(re, -1,Chars[i]); *replace occurance of regex;
+50         				;
+51         			end;
+52         			drop re i;*drop newly creatd temp columns;
+53         	run;
+54
+55         %mend Reg_searchReplace;
+56
+57         	%Reg_searchReplace(df = full, col = Name, newcol = Title_col, regex = 's/(.*, )|( .*)//');
+
+NOTE: There were 30 observations read from the data set WORK.FULL.
+NOTE: The data set WORK.FULL has 30 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+58
+59         	proc freq data = full;
+60         	title 'Contingency Table of Male and Female and their Titles';
+61         	tables Sex*Title_col / nopercent nocol norow;
+62         	run;
+NOTE: There were 30 observations read from the data set WORK.FULL.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+63
+64         	*replace unfrequent titles with rare;
+65         	data full;
+66         		set full;
+67         			Title_col = translate(Title_col,'','.');
+68         			Title_col = translate(Title_col,'',' '); *strip whitespace;
+69         			re = prxparse('s/Mlle/Miss/');
+70         			Title_col = prxchange(re, -1,Title_col);
+71         			re = prxparse('s/Ms/Miss/');
+72         			Title_col = prxchange(re, -1,Title_col);
+73         			re = prxparse('s/Mme/Mrs/');
+74         			Title_col = prxchange(re, -1,Title_col);
+75         			array Chars{11} $ ('Dona', 'Lady', 'the Countess','Capt', 'Col', 'Don', 'Dr', 'Major', 'Rev', 'Sir', 'Jonkheer');
+76         			do i = 1 to dim(Chars); * traverse that column;
+77         				regex_1 = catx('','s/',Chars[i]);
+78         				regex_1 = compress(catx('',regex_1, '/Rare/'));
+79         				re = prxparse(regex_1);
+80         				Title_col =  prxchange(re, -1,Title_col); *replace occurance of regex;
+81         				;
+82         			end;
+83         			drop Chars1 Chars2 Chars3 Chars4 Chars5 Chars6 Chars7 Chars8 Chars9 Chars10 Chars11 regex_1 i re;
+84
+85         	run;
+
+NOTE: There were 30 observations read from the data set WORK.FULL.
+NOTE: The data set WORK.FULL has 30 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+86
+87         	proc freq data = full;
+88         	title 'Contingency Table of Male and Female and their Titles - 2 after alteration';
+89         	tables Sex*Title_col / nopercent nocol norow;
+90         	run;
+NOTE: There were 30 observations read from the data set WORK.FULL.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
